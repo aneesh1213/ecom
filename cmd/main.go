@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"log/slog"
 	"os"
 )
 
@@ -17,8 +18,11 @@ func main() {
  
 	// structured logging
 
+	logger := slog.New(slog.NewTextHandler(os.Stdout, nil));
+	slog.SetDefault(logger);
+
 	if err := api.run(api.mount()); err != nil {
-		log.Printf("server has failed to start, err : %s ", err)
+		slog.Error("server has failed to start", "error", err)
 		os.Exit(1)
 	}
 }
