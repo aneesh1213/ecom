@@ -14,7 +14,7 @@ func main() {
 	api := application{
 		config: cfg,
 	}
-
+ 
 	// structured logging
 
 	if err := api.run(api.mount()); err != nil {
