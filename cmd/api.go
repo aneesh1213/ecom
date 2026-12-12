@@ -35,7 +35,8 @@ func (app application) mount() http.Handler {
 		w.Write([]byte("all good"))
 	})
 
-	productHandler := products.NewHandler(nil);
+	productService := products.NewSerivce()
+	productHandler := products.NewHandler(productService);
 	r.Get("/products", productHandler.ListProducts)
 
 	return r
