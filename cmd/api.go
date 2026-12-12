@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/aneesh1213/ecom/internal/products"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 )
@@ -33,6 +34,9 @@ func (app application) mount() http.Handler {
 	r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("all good"))
 	})
+
+	productHandler := products.NewHandler(nil);
+	r.Get("/products", productHandler.ListProducts)
 
 	return r
 
