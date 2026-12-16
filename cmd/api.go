@@ -5,16 +5,12 @@ import (
 	"net/http"
 	"time"
 
+	repo "github.com/aneesh1213/ecom/internal/adapters/postgresql/sqlc"
 	"github.com/aneesh1213/ecom/internal/products"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
+	"github.com/jackc/pgx/v5"
 )
-
-type application struct {
-	config config
-	//logger
-	// db driver
-}
 
 // mount functions
 func (app application) mount() http.Handler {
@@ -35,7 +31,7 @@ func (app application) mount() http.Handler {
 		w.Write([]byte("all good"))
 	})
 
-	productService := products.NewSerivce()
+	productService := products.NewSerivce(repo.New(app.db))
 	productHandler := products.NewHandler(productService);
 	r.Get("/products", productHandler.ListProducts)
 
@@ -55,6 +51,14 @@ func (app *application) run(h http.Handler) error {
 	log.Printf("server has started at addr %s ", app.config.addr)
 
 	return srv.ListenAndServe()
+}
+
+
+type application struct {
+	config config
+	//logger
+	// db driver
+	db *pgx.Conn
 }
 
 type config struct {
